@@ -13,6 +13,18 @@ body {
     position: relative;
 }
 
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
 /* Contenedor de esferas flotantes */
 .orb-container {
     position: fixed;
@@ -116,6 +128,7 @@ nav ul li a:hover {
     background: linear-gradient(90deg, #ff073a, #4d4dff);
     border: none;
     padding: 0.8rem 1.5rem;
+    text-decoration: none;
     font-size: 1rem;
     color: white;
     border-radius: 50px;
@@ -131,7 +144,7 @@ nav ul li a:hover {
 
 /* Sección Hero */
 .hero {
-    min-height: 100vh;
+    height: 120vh;
     display: flex;
     align-items: center;
     padding: 0 10%;
@@ -139,8 +152,23 @@ nav ul li a:hover {
     z-index: 10;
 }
 
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Esto es clave para que el video se ajuste y cubra toda la sección sin distorsionarse. */
+    z-index: -1;
+    /* Envía el video al fondo, detrás del contenido */
+}
+
 .hero-content {
-    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 900px;
 }
 
 .hero h1 {
@@ -153,6 +181,13 @@ nav ul li a:hover {
     color: transparent;
 }
 
+.hero h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
 .hero p {
     font-size: 1.2rem;
     margin-bottom: 2rem;
@@ -163,8 +198,9 @@ nav ul li a:hover {
 .hero-cta {
     background: linear-gradient(90deg, #ff073a, #4d4dff);
     border: none;
-    padding: 1rem 2.5rem;
+    padding: 1rem 6rem;
     font-size: 1.1rem;
+    text-decoration: none;
     color: white;
     border-radius: 50px;
     cursor: pointer;

@@ -46,3 +46,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// Smooth scroll para botones con href que inician con #
+document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+    enlace.addEventListener('click', function (e) {
+        e.preventDefault(); // Evita que Brave haga el salto inmediato
+        const destino = document.querySelector(this.getAttribute('href'));
+        if (destino) {
+            destino.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start' // asegura que el inicio del elemento quede visible
+            });
+        }
+    });
+});
+
+// Animación de fade-in al hacer scroll
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target); // Deja de observar después de animar
+            }
+        });
+    }, { threshold: 0.2 }); // 20% visible para activar
+
+    elements.forEach(el => observer.observe(el));
+});
